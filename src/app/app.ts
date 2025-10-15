@@ -1,5 +1,5 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, signal, inject } from '@angular/core';
+import { RouterOutlet, Router } from '@angular/router';
 
 @Component({
   selector: 'app-root',
@@ -9,4 +9,21 @@ import { RouterOutlet } from '@angular/router';
 })
 export class App {
   protected readonly title = signal('exemplo-formulario');
+
+  contador = 0;
+  exibir = true;
+  produtos = ['Arroz', 'Feijão', 'Macarrão', 'Carne', 'Frango'];
+  navegador = inject(Router);
+
+  incrementar() {
+    this.contador++;
+  }
+
+  decrementar() {
+    this.contador--;
+  }
+
+  navegarFormulario() {
+    this.navegador.navigate(['/formulario']);
+  }
 }

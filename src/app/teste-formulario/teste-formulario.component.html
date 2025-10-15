@@ -1,0 +1,15 @@
+<form [formGroup]="formulario">
+  <label for="nome"></label>
+  <input id="nome" type="text" formControlName="nome">
+  <div *ngIf="formulario.controls.nome?.['invalid']" class="err">Campo obrigatório</div>
+  <div *ngIf="formulario.controls.nome?.errors?.['minlength']" class="err">Nome deve ter pelo menos 3 caracteres</div>
+  <div *ngIf="formulario.controls.nome?.errors?.['maxlength']" class="err">Nome deve ter no máximo 50 caracteres</div>
+
+  <label for="idade"></label>
+  <input id="idade" type="number" formControlName="idade">
+  <div *ngIf="formulario.controls.idade.errors?.['required']" class="err">Campo obrigatório</div>
+  <div *ngIf="formulario.controls.idade.errors?.['min']" class="err">Idade mínima é 0</div>
+  <div *ngIf="formulario.controls.idade.errors?.['max']" class="err">Idade máxima é 120</div>
+
+  <button (click)="salvar()" [disabled]="formulario.invalid">Salvar</button>
+</form>
